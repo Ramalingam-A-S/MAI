@@ -1,0 +1,14 @@
+{
+    "hospital_id": "H_HIGH_01",
+    "timestamp": "2025-11-29T20:00:00Z",
+    "beds_total": 100,
+    "beds_free": 2,
+    "oxygen_cylinders": 5,
+    "ventilators": 0,
+    "doctors_on_shift": 5,
+    "nurses_on_shift": 8,
+    "incoming_emergencies": 25,
+    "aqi": 350,
+    "festival": true,
+    "news_summary": "Major fire reported in downtown market. Multiple casualties expected."
+}

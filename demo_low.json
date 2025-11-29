@@ -1,0 +1,14 @@
+{
+    "hospital_id": "H_LOW_01",
+    "timestamp": "2025-11-29T09:00:00Z",
+    "beds_total": 100,
+    "beds_free": 45,
+    "oxygen_cylinders": 80,
+    "ventilators": 15,
+    "doctors_on_shift": 12,
+    "nurses_on_shift": 25,
+    "incoming_emergencies": 2,
+    "aqi": 45,
+    "festival": false,
+    "news_summary": "Local charity run scheduled for tomorrow."
+}

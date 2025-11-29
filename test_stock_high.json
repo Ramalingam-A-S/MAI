@@ -1,0 +1,34 @@
+{
+    "hospital_id": "MED-CENTRAL-001",
+    "items": [
+        {
+            "sku": "OXY-10L",
+            "name": "Oxygen Cylinder 10L",
+            "batch_no": "B123",
+            "quantity": 3,
+            "unit": "cyl",
+            "min_threshold": 10,
+            "critical_threshold": 2,
+            "preferred_supplier": {
+                "name": "GasCo",
+                "contact": "supplier@gasco.com"
+            }
+        },
+        {
+            "sku": "PARA-500",
+            "name": "Paracetamol 500mg",
+            "quantity": 500,
+            "unit": "tabs",
+            "min_threshold": 100,
+            "critical_threshold": 20
+        },
+        {
+            "sku": "VENT-001",
+            "name": "Portable Ventilator",
+            "quantity": 2,
+            "unit": "pcs",
+            "min_threshold": 2,
+            "critical_threshold": 1
+        }
+    ]
+}

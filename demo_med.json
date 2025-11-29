@@ -1,0 +1,14 @@
+{
+    "hospital_id": "H_MED_01",
+    "timestamp": "2025-11-29T14:00:00Z",
+    "beds_total": 100,
+    "beds_free": 15,
+    "oxygen_cylinders": 30,
+    "ventilators": 5,
+    "doctors_on_shift": 8,
+    "nurses_on_shift": 15,
+    "incoming_emergencies": 8,
+    "aqi": 150,
+    "festival": true,
+    "news_summary": "Air quality dipping due to seasonal changes. Minor respiratory cases rising."
+}
