@@ -8,7 +8,8 @@ interface CardProps {
 }
 
 export default function Card({ children, elevated = false, className = '', onClick }: CardProps) {
-    const baseClass = elevated ? 'card card-elevated' : 'card';
+    // All cards now use the glass panel style for consistency and premium feel
+    const baseClass = 'glass-panel rounded-xl p-6 transition-all duration-300';
 
     return (
         <div className={`${baseClass} ${className}`} onClick={onClick}>

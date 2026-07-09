@@ -50,7 +50,7 @@ function MapController({ center }: { center: [number, number] }) {
     return null;
 }
 
-export default function HospitalMap({ markers = DEFAULT_MARKERS, currentLocation, routeTo }: HospitalMapProps) {
+export default function HospitalMap({ markers = DEFAULT_MARKERS, currentLocation, routeTo, incidentLocation }: HospitalMapProps & { incidentLocation?: { lat: number; lng: number; title: string } }) {
     const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
@@ -65,16 +65,28 @@ export default function HospitalMap({ markers = DEFAULT_MARKERS, currentLocation
         );
     }
 
-    const center: [number, number] = currentLocation
-        ? [currentLocation.lat, currentLocation.lng]
-        : [28.6139, 77.2090];
+    // Prioritize incident location, then current location, then default
+    const center: [number, number] = incidentLocation
+        ? [incidentLocation.lat, incidentLocation.lng]
+        : currentLocation
+            ? [currentLocation.lat, currentLocation.lng]
+            : [28.6139, 77.2090];
+
+    // Create a special icon for incidents
+    const incidentIcon = L.divIcon({
+        className: 'custom-icon',
+        html: `<div style="background-color: #ef4444; width: 24px; height: 24px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); display: flex; align-items: center; justifyContent: center; color: white; font-weight: bold; font-size: 14px;">!</div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+        popupAnchor: [0, -12],
+    });
 
     return (
         <div style={{ height: '400px', width: '100%', borderRadius: 'var(--radius-lg)', overflow: 'hidden', zIndex: 0 }}>
             <MapContainer
                 key={`${center[0]}-${center[1]}`} // Unique key to force re-render when center changes
                 center={center}
-                zoom={13}
+                zoom={11} // Slightly zoomed out to show surroundings
                 style={{ height: '100%', width: '100%' }}
             >
                 <TileLayer
@@ -86,6 +98,18 @@ export default function HospitalMap({ markers = DEFAULT_MARKERS, currentLocation
                 {currentLocation && (
                     <Marker position={[currentLocation.lat, currentLocation.lng]} icon={icons.current}>
                         <Popup>Current Location</Popup>
+                    </Marker>
+                )}
+
+                {/* Incident Marker */}
+                {incidentLocation && (
+                    <Marker position={[incidentLocation.lat, incidentLocation.lng]} icon={incidentIcon}>
+                        <Popup>
+                            <div style={{ color: 'black' }}>
+                                <strong>Incident Reported</strong><br />
+                                {incidentLocation.title}
+                            </div>
+                        </Popup>
                     </Marker>
                 )}
 

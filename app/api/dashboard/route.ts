@@ -23,10 +23,16 @@ export async function GET() {
             .lean();
 
         // Construct the response matching Frontend expectations
+        const formattedHistory = history.reverse().map((snap: any) => ({
+            time: new Date(snap.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            count: snap.incoming_emergencies,
+            severity: snap.incoming_emergencies > 10 ? 'high' : snap.incoming_emergencies > 5 ? 'medium' : 'low'
+        }));
+
         const responseData = {
             latest: latestAnalysis.snapshot_id, // The populated snapshot
             analysis: latestAnalysis,           // The analysis itself
-            history: history.reverse(),         // Chronological order for charts
+            history: formattedHistory,          // Formatted for InflowChart
             snapshot_id: latestAnalysis.snapshot_id // Keep for backward compatibility if needed
         };
 
@@ -36,6 +42,17 @@ export async function GET() {
 
         // Fallback for Demo Mode if DB fails
         console.log('⚠️ DB Connection Failed. Serving Mock Data for Demo.');
+        // Generate mock history for demo
+        const mockHistory = Array.from({ length: 10 }).map((_, i) => {
+            const time = new Date(Date.now() - (9 - i) * 60000); // Last 10 minutes
+            const count = Math.floor(Math.random() * 15);
+            return {
+                time: time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                count,
+                severity: count > 10 ? 'high' : count > 5 ? 'medium' : 'low'
+            };
+        });
+
         return NextResponse.json({
             latest: {
                 _id: 'mock_snapshot_id',
@@ -57,7 +74,7 @@ export async function GET() {
                 confidence_score: 0.95,
                 reasoning: 'Mock data: System operating within normal parameters.'
             },
-            history: [],
+            history: mockHistory,
             snapshot_id: 'mock_snapshot_id'
         });
     }

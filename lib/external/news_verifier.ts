@@ -111,51 +111,18 @@ function hasSharedKeywords(title1: string, title2: string): boolean {
     return intersection.length >= 3; // Increased threshold for better accuracy
 }
 
-// Mock Fetch Function
-export async function fetchNews(): Promise<NewsArticle[]> {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 800));
+import { fetchHealthNews } from './news';
 
-    return [
-        {
-            id: '1',
-            title: 'Major Fire Reported at City Center Mall',
-            source: 'ANI',
-            url: 'https://ani.in/news/fire-city-center',
-            publishedAt: new Date().toISOString(),
-            summary: 'Firefighters are battling a large blaze...'
-        },
-        {
-            id: '2',
-            title: 'Fire breaks out at downtown shopping complex',
-            source: 'Times of India',
-            url: 'https://timesofindia.indiatimes.com/city/fire',
-            publishedAt: new Date().toISOString(),
-            summary: 'A massive fire has engulfed the City Center Mall...'
-        },
-        {
-            id: '3',
-            title: 'Unconfirmed reports of chemical leak in industrial zone',
-            source: 'Social Media Watch',
-            url: 'https://twitter.com/random/status/123',
-            publishedAt: new Date().toISOString(),
-            summary: 'Users are posting about a strange smell...'
-        },
-        {
-            id: '4',
-            title: 'Alien spaceship landed in park!',
-            source: 'Viral News',
-            url: 'https://clickbait.com/aliens',
-            publishedAt: new Date().toISOString(),
-            summary: 'Shocking footage of UFO...'
-        },
-        {
-            id: '5',
-            title: 'Hospital beds running low across the state',
-            source: 'Reuters',
-            url: 'https://reuters.com/health/beds',
-            publishedAt: new Date().toISOString(),
-            summary: 'Health officials warn of capacity issues...'
-        }
-    ];
+// Wrapper to adapt the real news fetcher to the verifier's expected format
+export async function fetchNews(): Promise<NewsArticle[]> {
+    const articles = await fetchHealthNews();
+
+    return articles.map((article, index) => ({
+        id: String(index + 1), // Generate a simple ID
+        title: article.title,
+        source: article.source,
+        url: article.url,
+        publishedAt: article.publishedAt,
+        summary: article.summary
+    }));
 }

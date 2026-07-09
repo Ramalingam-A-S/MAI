@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import { fetchNews, verifyNews, VerificationResult } from '@/lib/external/news_verifier';
-import { Shield, ShieldAlert, ShieldCheck, ExternalLink, Filter } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, ExternalLink, Filter, MapPin } from 'lucide-react';
 import Card from '@/components/ui/Card';
 
-export default function NewsFeed() {
+import { MapIcon } from '../ui/CustomIcons';
+
+export default function NewsFeed({ onViewOnMap }: { onViewOnMap?: (article: any) => void }) {
     const [news, setNews] = useState<VerificationResult[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [showLowTrust, setShowLowTrust] = useState(false);
@@ -56,14 +58,14 @@ export default function NewsFeed() {
                     <div
                         key={item.article.id}
                         className={`p-3 rounded-lg border ${item.trustLevel === 'high' ? 'bg-green-900/10 border-green-500/30' :
-                                item.trustLevel === 'medium' ? 'bg-yellow-900/10 border-yellow-500/30' :
-                                    'bg-red-900/10 border-red-500/30'
+                            item.trustLevel === 'medium' ? 'bg-yellow-900/10 border-yellow-500/30' :
+                                'bg-red-900/10 border-red-500/30'
                             }`}
                     >
                         <div className="flex justify-between items-start mb-1">
                             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded uppercase ${item.trustLevel === 'high' ? 'bg-green-500/20 text-green-400' :
-                                    item.trustLevel === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
-                                        'bg-red-500/20 text-red-400'
+                                item.trustLevel === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
+                                    'bg-red-500/20 text-red-400'
                                 }`}>
                                 {item.trustLevel} Trust ({item.score}%)
                             </span>
@@ -79,14 +81,25 @@ export default function NewsFeed() {
                                 {item.article.source}
                                 {item.flags.includes('Trusted Source') && <ShieldCheck size={12} className="text-green-500" />}
                             </span>
-                            <a
-                                href={item.article.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-gray-500 hover:text-blue-400 transition-colors"
-                            >
-                                <ExternalLink size={14} />
-                            </a>
+                            <div className="flex gap-2">
+                                {onViewOnMap && (
+                                    <button
+                                        onClick={() => onViewOnMap(item.article)}
+                                        className="btn-glass-icon p-2 group"
+                                        title="View on Map"
+                                    >
+                                        <MapIcon size={18} className="text-blue-400 group-hover:text-white" />
+                                    </button>
+                                )}
+                                <a
+                                    href={item.article.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-gray-500 hover:text-blue-400 transition-colors"
+                                >
+                                    <ExternalLink size={14} />
+                                </a>
+                            </div>
                         </div>
 
                         {item.flags.length > 0 && (

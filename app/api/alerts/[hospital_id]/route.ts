@@ -2,10 +2,10 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import Alert from '@/lib/models/Alert';
 
-export async function GET(request: Request, { params }: { params: { hospital_id: string } }) {
+export async function GET(request: Request, { params }: { params: Promise<{ hospital_id: string }> }) {
     try {
         await dbConnect();
-        const { hospital_id } = params;
+        const { hospital_id } = await params;
         const alerts = await Alert.find({ hospital_id, handled: false }).sort({ createdAt: -1 });
         return NextResponse.json(alerts);
     } catch (error) {

@@ -32,10 +32,12 @@ export default function StatusCard({ icon: Icon, title, value, subtitle, trend, 
                         width: '56px',
                         height: '56px',
                         borderRadius: 'var(--radius-lg)',
-                        background: `${getVariantColor()}15`,
+                        background: `color-mix(in srgb, ${getVariantColor()}, transparent 85%)`,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
+                        boxShadow: `0 0 15px color-mix(in srgb, ${getVariantColor()}, transparent 80%)`,
+                        border: `1px solid color-mix(in srgb, ${getVariantColor()}, transparent 80%)`,
                     }}
                 >
                     <Icon size={28} color={getVariantColor()} />

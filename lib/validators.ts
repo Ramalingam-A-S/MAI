@@ -14,7 +14,7 @@ export const StockInput = z.object({
         name: z.string().optional(),
         contact: z.string().optional()
     }).optional(),
-    metadata: z.record(z.any()).optional()
+    metadata: z.record(z.string(), z.any()).optional()
 });
 
 export const TransactionInput = z.object({

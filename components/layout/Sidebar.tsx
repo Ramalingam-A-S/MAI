@@ -6,18 +6,19 @@ import { usePathname } from 'next/navigation';
 import {
     LayoutDashboard,
     FileText,
-    Building,
     AlertTriangle,
     Bell,
     Settings,
     LogOut,
 } from 'lucide-react';
 import GlobalVoiceControl from '../GlobalVoiceControl';
+import Logo from '../ui/Logo';
+import { MapIcon, ResourceIcon } from '../ui/CustomIcons';
 
 const menuItems = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { name: 'Enter Hospital Data', href: '/hospital-data', icon: FileText },
-    { name: 'Multi-Hospital View', href: '/multi-hospital', icon: Building },
+    { name: 'Enter Hospital Data', href: '/hospital-data', icon: ResourceIcon },
+    { name: 'Multi-Hospital View', href: '/multi-hospital', icon: MapIcon },
     { name: 'Mass Casualty Mode', href: '/mass-casualty', icon: AlertTriangle },
     { name: 'Alerts History', href: '/alerts', icon: Bell },
     { name: 'Settings', href: '/settings', icon: Settings },
@@ -33,47 +34,37 @@ export default function Sidebar() {
 
     return (
         <aside
+            className="glass-panel"
             style={{
                 width: '280px',
                 height: '100vh',
-                background: 'var(--bg-secondary)',
-                borderRight: '1px solid var(--border-subtle)',
+                borderRight: '1px solid var(--glass-border)',
                 display: 'flex',
                 flexDirection: 'column',
                 position: 'sticky',
                 top: 0,
+                zIndex: 50,
             }}
         >
             {/* Logo */}
             <div
                 style={{
-                    padding: 'var(--space-6)',
-                    borderBottom: '1px solid var(--border-subtle)',
+                    padding: 'var(--space-8) var(--space-6)',
+                    borderBottom: '1px solid var(--glass-border)',
                 }}
             >
-                <h1
-                    style={{
-                        fontSize: '1.5rem',
-                        fontFamily: 'var(--font-display)',
-                        background: 'linear-gradient(135deg, var(--primary-400), var(--primary-600))',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
-                        backgroundClip: 'text',
-                    }}
-                >
-                    MedCentric AI
-                </h1>
+                <Logo />
             </div>
 
             {/* Navigation */}
-            <nav style={{ flex: 1, padding: 'var(--space-4)', overflow: 'auto' }}>
-                <ul style={{ listStyle: 'none' }}>
+            <nav style={{ flex: 1, padding: 'var(--space-6) var(--space-4)', overflow: 'auto' }}>
+                <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                     {menuItems.map((item) => {
                         const Icon = item.icon;
                         const isActive = pathname === item.href;
 
                         return (
-                            <li key={item.href} style={{ marginBottom: 'var(--space-2)' }}>
+                            <li key={item.href}>
                                 <Link
                                     href={item.href}
                                     style={{
@@ -82,16 +73,17 @@ export default function Sidebar() {
                                         gap: 'var(--space-3)',
                                         padding: 'var(--space-3) var(--space-4)',
                                         borderRadius: 'var(--radius-lg)',
-                                        color: isActive ? 'var(--primary-400)' : 'var(--text-secondary)',
-                                        background: isActive ? 'var(--bg-elevated)' : 'transparent',
+                                        color: isActive ? '#fff' : 'var(--text-secondary)',
+                                        background: isActive ? 'linear-gradient(90deg, rgba(59, 130, 246, 0.2), transparent)' : 'transparent',
+                                        borderLeft: isActive ? '3px solid var(--primary-500)' : '3px solid transparent',
                                         textDecoration: 'none',
                                         transition: 'all var(--transition-base)',
-                                        fontSize: '1rem',
+                                        fontSize: '0.95rem',
                                         fontWeight: isActive ? 600 : 500,
                                     }}
-                                    className={isActive ? '' : 'sidebar-link'}
+                                    className={isActive ? 'active-link' : 'sidebar-link'}
                                 >
-                                    <Icon size={20} />
+                                    <Icon size={20} className={isActive ? 'text-blue-400' : 'text-current'} isActive={isActive} />
                                     <span>{item.name}</span>
                                 </Link>
                             </li>
@@ -108,8 +100,8 @@ export default function Sidebar() {
             {/* Logout Button */}
             <div
                 style={{
-                    padding: 'var(--space-4)',
-                    borderTop: '1px solid var(--border-subtle)',
+                    padding: 'var(--space-6) var(--space-4)',
+                    borderTop: '1px solid var(--glass-border)',
                 }}
             >
                 <button
@@ -121,11 +113,11 @@ export default function Sidebar() {
                         gap: 'var(--space-3)',
                         padding: 'var(--space-3) var(--space-4)',
                         borderRadius: 'var(--radius-lg)',
-                        color: 'var(--danger-400)',
+                        color: 'var(--danger-500)',
                         background: 'transparent',
-                        border: 'none',
+                        border: '1px solid transparent',
                         cursor: 'pointer',
-                        fontSize: '1rem',
+                        fontSize: '0.95rem',
                         fontWeight: 500,
                         transition: 'all var(--transition-base)',
                     }}
@@ -138,8 +130,8 @@ export default function Sidebar() {
 
             <style jsx>{`
         .sidebar-link:hover {
-          background: var(--bg-elevated);
-          color: var(--text-primary);
+          background: rgba(255, 255, 255, 0.03) !important;
+          color: var(--text-primary) !important;
         }
       `}</style>
         </aside>
